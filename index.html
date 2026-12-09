@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PurePDF — Privacy Policy &amp; Support</title>
+  <meta name="description" content="PurePDF Privacy Policy and Technical Support. 100% offline on-device PDF scanner and toolbox with zero accounts, zero ads, and one-time Pro buyout." />
+  <style>
+    :root {
+      --bg-top: #f7f8fd;
+      --bg-bottom: #eef1fb;
+      --surface: #ffffff;
+      --surface-soft: #f2f4fc;
+      --ink-primary: #141726;
+      --ink-secondary: #555c78;
+      --ink-muted: #7a829e;
+      --brand: #3b49df;
+      --brand-deep: #2935b8;
+      --brand-soft: rgba(59, 73, 223, 0.10);
+      --border: rgba(20, 23, 38, 0.09);
+      --border-strong: rgba(59, 73, 223, 0.20);
+      --shadow: 0 12px 32px rgba(20, 23, 38, 0.05);
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", "Malgun Gothic", "Noto Sans CJK KR", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      color: var(--ink-primary);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--brand);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* Top Header & Language Switcher */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 18px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4b59f0 0%, #2c38c7 100%);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 6px 14px rgba(59, 73, 223, 0.26);
+    }
+
+    .badge-offline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brand);
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      background: var(--surface-soft);
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--ink-primary);
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--brand);
+      box-shadow: 0 2px 8px rgba(20, 23, 38, 0.08);
+    }
+
+    /* Hero & Quick Nav */
+    .hero {
+      margin-top: 22px;
+      padding: 28px 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-kicker {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--brand);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 4vw, 32px);
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+    }
+
+    .hero p {
+      margin: 0 0 18px;
+      color: var(--ink-secondary);
+      font-size: 15px;
+      max-width: 68ch;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .pill {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--ink-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .section-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tab-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--brand-soft);
+      color: var(--brand);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .tab-link.secondary {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--ink-primary);
+    }
+
+    .tab-link:hover {
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    /* Section Cards */
+    .section {
+      margin-top: 24px;
+      padding: 28px 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: -0.02em;
+    }
+
+    .updated-meta {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .article-block {
+      margin-bottom: 20px;
+    }
+
+    .article-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-block h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      color: var(--ink-primary);
+    }
+
+    .article-block p {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 14.5px;
+    }
+
+    /* FAQ List */
+    .faq-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface-soft);
+      padding: 14px 16px;
+    }
+
+    .faq-q {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .faq-a {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    /* Support Contact Box */
+    .support-box {
+      margin-top: 22px;
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(59, 73, 223, 0.08) 0%, rgba(110, 86, 207, 0.08) 100%);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .support-box strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .support-box span {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    .mail-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      background: var(--brand);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 6px 16px rgba(59, 73, 223, 0.25);
+    }
+
+    .mail-btn:hover {
+      background: var(--brand-deep);
+      color: #fff;
+      text-decoration: none;
+    }
+
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 14px 14px 48px;
+      }
+      .topbar {
+        border-radius: 18px;
+        padding: 12px 14px;
+      }
+      .hero, .section {
+        padding: 20px 18px;
+        border-radius: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar" aria-label="Header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span>PurePDF</span>
+        <span class="badge-offline">
+          <span class="badge-dot" aria-hidden="true"></span>
+          <span id="i18n-badge-offline">100% Offline</span>
+        </span>
+      </div>
+
+      <nav class="lang-switcher" aria-label="Language Selector">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" data-lang="zh-Hans" aria-pressed="false">简体中文</button>
+        <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false">日本語</button>
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-kicker" id="i18n-kicker">PRIVACY &amp; SUPPORT</div>
+      <h1 id="i18n-hero-title">PurePDF — Privacy Policy &amp; Technical Support</h1>
+      <p id="i18n-hero-desc">
+        PurePDF is a local-first PDF scanning, merging, compression, signing, and encryption utility for iOS. We do not operate cloud servers, user accounts, advertising SDKs, or recurring subscriptions.
+      </p>
+
+      <div class="pill-row">
+        <span class="pill" id="i18n-pill-1">Zero Accounts</span>
+        <span class="pill" id="i18n-pill-2">Zero Ads</span>
+        <span class="pill" id="i18n-pill-3">On-Device OCR &amp; Encryption</span>
+        <span class="pill" id="i18n-pill-4">One-Time Pro Buyout</span>
+      </div>
+
+      <div class="section-tabs">
+        <a href="#privacy" class="tab-link" id="i18n-nav-privacy">Privacy Policy</a>
+        <a href="#support" class="tab-link secondary" id="i18n-nav-support">Support &amp; FAQ</a>
+      </div>
+    </section>
+
+    <main>
+      <section id="privacy" class="section" aria-labelledby="i18n-privacy-title">
+        <div class="section-head">
+          <h2 id="i18n-privacy-title">Privacy Policy</h2>
+          <span class="updated-meta" id="i18n-updated">Effective Date: December 2026</span>
+        </div>
+
+        <div class="article-block">
+          <h3 id="i18n-p1-title">1. No Account &amp; No Developer Cloud Collection</h3>
+          <p id="i18n-p1-body">
+            PurePDF does not require sign-up or login. We do not collect, transmit, sell, or store your scanned documents, photos, PDFs, search history, or personal identity data on developer-owned servers.
+          </p>
+        </div>
+
+        <div class="article-block">
+          <h3 id="i18n-p2-title">2. On-Device Processing (OCR, Compression &amp; Signatures)</h3>
+          <p id="i18n-p2-body">
+            Document scanning, text recognition (OCR) for filename suggestions and full-text search, PDF merging and page reordering, size compression, and handwritten signature flattening are performed locally on your device using Apple frameworks.
+          </p>
+        </div>
+
+        <div class="article-block">
+          <h3 id="i18n-p3-title">3. File Storage &amp; Optional iCloud Drive</h3>
+          <p id="i18n-p3-body">
+            Your PDFs are stored as real .pdf files in your local app storage and, when enabled by you, in your personal iCloud Drive under the PurePDF folder so you can access them directly in Apple's Files app without third-party cloud lock-in.
+          </p>
+        </div>
+
+        <div class="article-block">
+          <h3 id="i18n-p4-title">4. Local PDF Password Encryption</h3>
+          <p id="i18n-p4-body">
+            When you set a password on a PDF export, encryption happens locally on your device. PurePDF never records or transmits your document passwords—if a password is lost, it cannot be recovered.
+          </p>
+        </div>
+
+        <div class="article-block">
+          <h3 id="i18n-p5-title">5. In-App Purchases &amp; Crash/Analytics</h3>
+          <p id="i18n-p5-body">
+            Optional Lifetime Pro purchases are processed directly by Apple via the App Store. We do not embed third-party ad networks or behavioral tracking SDKs.
+          </p>
+        </div>
+      </section>
+
+      <section id="support" class="section" aria-labelledby="i18n-support-title">
+        <div class="section-head">
+          <h2 id="i18n-support-title">Support &amp; Frequently Asked Questions</h2>
+          <span class="updated-meta" id="i18n-sla">Typical response: within 2 business days</span>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3 class="faq-q" id="i18n-q1">How do I restore my Lifetime Pro purchase on a new or reinstalled device?</h3>
+            <p class="faq-a" id="i18n-a1">
+              Sign in with the same Apple ID used for the original purchase, open PurePDF, and tap "Restore Purchase" in the Pro paywall or Settings screen.
+            </p>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-q" id="i18n-q2">Where are my PDF files saved, and how can I find them in the Files app?</h3>
+            <p class="faq-a" id="i18n-a2">
+              Your documents are saved as standard .pdf files on your device and, if iCloud Drive sync is enabled, in iCloud Drive &gt; PurePDF. You can view, share, or copy them anytime in Apple's Files app.
+            </p>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-q" id="i18n-q3">What if I forget the password I set for a PDF file?</h3>
+            <p class="faq-a" id="i18n-a3">
+              Because encryption is local and zero-knowledge with no password recovery backdoor, forgotten PDF passwords cannot be retrieved by PurePDF. Always keep a safe record of passwords for important files.
+            </p>
+          </div>
+
+          <div class="faq-item">
+            <h3 class="faq-q" id="i18n-q4">How do I keep exported PDFs under 2 MB for online forms?</h3>
+            <p class="faq-a" id="i18n-a4">
+              Open the document export options and choose the compact/under-2MB preset to preview the estimated file size before exporting or sharing.
+            </p>
+          </div>
+        </div>
+
+        <div class="support-box">
+          <div>
+            <strong id="i18n-contact-title">Need help or found an issue?</strong>
+            <span id="i18n-contact-desc">Include your iOS version, device model, and a brief description when emailing support.</span>
+          </div>
+          <a class="mail-btn" href="mailto:startfrom2026@163.com?subject=PurePDF%20Support" id="i18n-contact-btn">
+            startfrom2026@163.com
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer id="i18n-footer">
+      PurePDF · Local-first PDF Scanner &amp; Toolbox
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const TRANSLATIONS = {
+        "en": {
+          docTitle: "PurePDF — Privacy Policy & Support",
+          badgeOffline: "100% Offline",
+          kicker: "PRIVACY & SUPPORT",
+          heroTitle: "PurePDF — Privacy Policy & Technical Support",
+          heroDesc: "PurePDF is a local-first PDF scanning, merging, compression, signing, and encryption utility for iOS. We do not operate cloud servers, user accounts, advertising SDKs, or recurring subscriptions.",
+          pill1: "Zero Accounts",
+          pill2: "Zero Ads",
+          pill3: "On-Device OCR & Encryption",
+          pill4: "One-Time Pro Buyout",
+          navPrivacy: "Privacy Policy",
+          navSupport: "Support & FAQ",
+          privacyTitle: "Privacy Policy",
+          updated: "Effective Date: December 2026",
+          p1Title: "1. No Account & No Developer Cloud Collection",
+          p1Body: "PurePDF does not require sign-up or login. We do not collect, transmit, sell, or store your scanned documents, photos, PDFs, search history, or personal identity data on developer-owned servers.",
+          p2Title: "2. On-Device Processing (OCR, Compression & Signatures)",
+          p2Body: "Document scanning, text recognition (OCR) for filename suggestions and full-text search, PDF merging and page reordering, size compression, and handwritten signature flattening are performed locally on your device using Apple frameworks.",
+          p3Title: "3. File Storage & Optional iCloud Drive",
+          p3Body: "Your PDFs are stored as real .pdf files in your local app storage and, when enabled by you, in your personal iCloud Drive under the PurePDF folder so you can access them directly in Apple's Files app without third-party cloud lock-in.",
+          p4Title: "4. Local PDF Password Encryption",
+          p4Body: "When you set a password on a PDF export, encryption happens locally on your device. PurePDF never records or transmits your document passwords—if a password is lost, it cannot be recovered.",
+          p5Title: "5. In-App Purchases & Privacy",
+          p5Body: "Optional Lifetime Pro purchases are handled by Apple through the App Store. PurePDF includes no third-party advertising networks or behavioral tracking SDKs.",
+          supportTitle: "Support & Frequently Asked Questions",
+          sla: "Typical response: within 2 business days",
+          q1: "How do I restore my Lifetime Pro purchase on a new or reinstalled device?",
+          a1: "Sign in with the same Apple ID used for the original purchase, open PurePDF, and tap \"Restore Purchase\" in the Pro paywall or Settings screen.",
+          q2: "Where are my PDF files saved, and how can I find them in the Files app?",
+          a2: "Your documents are saved as standard .pdf files on your device and, if iCloud Drive sync is enabled, in iCloud Drive > PurePDF. You can view, share, or copy them anytime in Apple's Files app.",
+          q3: "What if I forget the password I set for a PDF file?",
+          a3: "Because encryption happens locally with no password recovery backdoor, forgotten PDF passwords cannot be retrieved by PurePDF. Please keep a safe note of passwords for important files.",
+          q4: "How do I keep exported PDFs under 2 MB for online applications?",
+          a4: "Choose the compact / under-2MB export preset in the export sheet to check the estimated size before exporting or sharing.",
+          contactTitle: "Need help or found an issue?",
+          contactDesc: "Include your iOS version, device model, and a brief summary when contacting support.",
+          contactBtn: "startfrom2026@163.com",
+          footer: "PurePDF · Local-first PDF Scanner & Toolbox"
+        },
+        "zh-Hans": {
+          docTitle: "PurePDF — 隐私政策与技术支持",
+          badgeOffline: "100% 离线处理",
+          kicker: "隐私政策与技术支持",
+          heroTitle: "PurePDF — 隐私政策与技术支持",
+          heroDesc: "PurePDF 是一款面向 iOS 的纯本地 PDF 扫描、合并排页、压缩瘦身、签名与加密工具。无自建服务器、无需注册账号、无广告、无月费订阅。",
+          pill1: "零账号登录",
+          pill2: "零广告",
+          pill3: "端侧 OCR 与本地加密",
+          pill4: "终身买断 Pro",
+          navPrivacy: "隐私政策",
+          navSupport: "技术支持与 FAQ",
+          privacyTitle: "隐私政策",
+          updated: "生效日期：2026 年 12 月",
+          p1Title: "1. 无需账号，开发者不收集或上传文档",
+          p1Body: "使用 PurePDF 无需注册或登录账号。开发者不会在任何第三方或自建服务器上收集、上传、出售或存储你的扫描件、照片、PDF 文件、搜索记录或个人身份信息。",
+          p2Title: "2. 100% 端侧处理（OCR、压缩与签名展平）",
+          p2Body: "文档扫描、OCR 自动建议文件名与本地全文检索、多份 PDF 与照片混合合并及排页、体积压缩以及手写签名展平，均调用系统原生框架在你的设备本地完成。",
+          p3Title: "3. 实体文件主权与 iCloud Drive",
+          p3Body: "所有 PDF 均以真实 .pdf 文件保存在设备本地及你自己的 iCloud Drive（PurePDF 文件夹）中，随时可在系统“文件”App 中查看、拷贝与管理，无云端锁定。",
+          p4Title: "4. 单文件本地密码加密",
+          p4Body: "当你为导出的单个 PDF 设置密码时，加密在设备本地完成。PurePDF 不记录也不传输你的密码；一旦遗忘密码，无法找回。",
+          p5Title: "5. 应用内购买与隐私保护",
+          p5Body: "终身 Pro 买断通过 Apple App Store 交易与校验。App 内不包含第三方广告 SDK 或跨应用行为追踪。",
+          supportTitle: "技术支持与常见问题",
+          sla: "常规回复时间：2 个工作日内",
+          q1: "更换设备或重新安装后，如何恢复终身 Pro 买断？",
+          a1: "请使用原购买时的同一 Apple ID 登录设备，打开 PurePDF，在会员页或“设置”中点击“恢复购买”即可恢复权益。",
+          q2: "生成的 PDF 存放在哪里？如何在系统“文件”App 中找到？",
+          a2: "文档以标准 .pdf 文件保存于设备本地；若开启了 iCloud Drive 同步，可在系统“文件”App 的 iCloud Drive → PurePDF 文件夹中直接查看与导出。",
+          q3: "忘记为单个 PDF 设置的密码怎么办？",
+          a3: "为保障本地加密安全，PurePDF 不保存密码也没有后门找回机制，忘记密码将无法打开对应加密文件，请妥善保管重要文件密码。",
+          q4: "网申或上传资料时，如何把 PDF 控制在 2MB 以内？",
+          a4: "在导出面板中选择对应的精简/2MB 以内预设，可先查看实时预估体积后再导出或分享。",
+          contactTitle: "遇到问题或需要协助？",
+          contactDesc: "发送邮件时请简要说明 iOS 系统版本、设备型号及复现步骤，方便更快排查。",
+          contactBtn: "startfrom2026@163.com",
+          footer: "PurePDF · 纯本地 PDF 扫描与工具箱"
+        },
+        "ja": {
+          docTitle: "PurePDF — プライバシーポリシー＆サポート",
+          badgeOffline: "完全オフライン",
+          kicker: "プライバシー＆サポート",
+          heroTitle: "PurePDF — プライバシーポリシー＆サポート",
+          heroDesc: "PurePDFは、iOS向けの完全オフラインPDFスキャン・結合・圧縮・署名・暗号化ツールです。独自サーバー、アカウント登録、広告、月額課金はありません。",
+          pill1: "アカウント不要",
+          pill2: "広告なし",
+          pill3: "端末内OCR＆暗号化",
+          pill4: "買い切りPro",
+          navPrivacy: "プライバシーポリシー",
+          navSupport: "サポート・FAQ",
+          privacyTitle: "プライバシーポリシー",
+          updated: "施行日：2026年12月",
+          p1Title: "1. アカウント不要・開発者サーバーへの送信なし",
+          p1Body: "PurePDFの利用にアカウント登録は不要です。スキャンした書類、写真、PDFファイル、検索履歴、個人情報などを開発者のサーバーへ収集・送信・保存することはありません。",
+          p2Title: "2. 100% 端末内処理（OCR・圧縮・署名フラット化）",
+          p2Body: "書類スキャン、OCRによるファイル名提案と本文検索、PDFと写真の結合・並べ替え、サイズ圧縮、手書き署名のページ定着処理は、すべてお使いの端末内で実行されます。",
+          p3Title: "3. 実体ファイル保存とiCloud Drive",
+          p3Body: "作成されたPDFは標準の.pdfファイルとして端末内やご自身のiCloud Drive（PurePDFフォルダ）に保存され、Appleの「ファイル」アプリからいつでも確認できます。",
+          p4Title: "4. 個別PDFパスワード暗号化",
+          p4Body: "書き出し時にPDFへパスワードを設定した場合、暗号化は端末内で行われます。アプリ側でパスワードを保持・送信しないため、忘れた場合は復元できません。",
+          p5Title: "5. アプリ内課金とトラッキング",
+          p5Body: "買い切りProの購入処理はAppleのApp Storeを通じて行われます。サードパーティ製広告SDKや行動追跡は組み込んでいません。",
+          supportTitle: "サポート・よくある質問",
+          sla: "返信目安：2営業日以内",
+          q1: "機種変更や再インストール後に買い切りProを復元するには？",
+          a1: "購入時と同じApple IDでサインインし、PurePDFを開いて購入画面または「設定」から「購入を復元」をタップしてください。",
+          q2: "保存したPDFはどこにありますか？「ファイル」アプリで見る方法は？",
+          a2: "端末内に.pdfファイルとして保存されます。iCloud Drive同期を有効にしている場合は、「ファイル」アプリのiCloud Drive ＞ PurePDFフォルダから直接開けます。",
+          q3: "PDFに設定したパスワードを忘れた場合はどうなりますか？",
+          a3: "端末内暗号化のため、アプリや開発者がパスワードを復元することはできません。重要な書類のパスワードは控えをお手元に残してください。",
+          q4: "申請フォームなどの2MB制限に合わせてPDFを小さくするには？",
+          a4: "書き出し画面で軽量プリセットを選択すると、書き出し前に推定サイズを確認できます。",
+          contactTitle: "不具合のご報告・お問い合わせ",
+          contactDesc: "お問い合わせの際は、iOSのバージョン、ご利用の端末機種、状況をお知らせください。",
+          contactBtn: "startfrom2026@163.com",
+          footer: "PurePDF · オフラインPDFスキャン＆ツール"
+        },
+        "ko": {
+          docTitle: "PurePDF — 개인정보 처리방침 및 고객 지원",
+          badgeOffline: "100% 오프라인",
+          kicker: "개인정보 처리방침 및 지원",
+          heroTitle: "PurePDF — 개인정보 처리방침 및 고객 지원",
+          heroDesc: "PurePDF는 iOS용 100% 오프라인 PDF 스캔, 병합, 압축, 서명 및 암호화 도구입니다. 별도 서버, 계정 가입, 광고, 월간 구독이 없습니다.",
+          pill1: "계정 불필요",
+          pill2: "광고 없음",
+          pill3: "기기 내 OCR 및 암호화",
+          pill4: "평생 구매 Pro",
+          navPrivacy: "개인정보 처리방침",
+          navSupport: "지원 및 FAQ",
+          privacyTitle: "개인정보 처리방침",
+          updated: "시행일: 2026년 12월",
+          p1Title: "1. 계정 없음 및 개발자 서버 수집 없음",
+          p1Body: "PurePDF는 회원가입이나 로그인이 필요하지 않습니다. 스캔 문서, 사진, PDF 파일, 검색 기록 또는 개인정보를 개발자 서버로 수집, 전송, 저장하지 않습니다.",
+          p2Title: "2. 100% 기기 내 처리(OCR, 압축 및 서명 고정)",
+          p2Body: "문서 스캔, OCR 기반 파일명 추천 및 본문 검색, PDF·사진 병합 및 페이지 정렬, 용량 압축, 손글씨 서명 평탄화는 모두 기기 내에서 처리됩니다.",
+          p3Title: "3. 파일 저장 및 iCloud Drive",
+          p3Body: "생성된 PDF는 기기 저장소 및 사용자가 활성화한 경우 개인 iCloud Drive의 PurePDF 폴더에 실제 .pdf 파일로 저장되며, Apple '파일' 앱에서 언제든 확인할 수 있습니다.",
+          p4Title: "4. 개별 PDF 암호 설정",
+          p4Body: "PDF 내보내기 시 암호를 설정하면 기기 내에서 암호화됩니다. PurePDF는 암호를 저장하거나 전송하지 않으므로 분실 시 복구할 수 없습니다.",
+          p5Title: "5. 인앱 구매 및 추적 방지",
+          p5Body: "평생 Pro 구매는 Apple App Store를 통해 처리되며, 제3자 광고 SDK나 행태 추적 도구를 사용하지 않습니다.",
+          supportTitle: "고객 지원 및 자주 묻는 질문",
+          sla: "답변 안내: 영업일 기준 2일 이내",
+          q1: "새 기기나 재설치 후 평생 Pro 구매를 복원하려면 어떻게 하나요?",
+          a1: "구매할 때 사용한 것과 동일한 Apple ID로 로그인한 뒤 PurePDF를 열고, 구매 화면 또는 '설정'에서 '구매 복원'을 탭하세요.",
+          q2: "PDF 파일은 어디에 저장되며 '파일' 앱에서 어떻게 찾나요?",
+          a2: "기기 내에 .pdf 파일로 저장되며, iCloud Drive 동기화를 켠 경우 '파일' 앱의 iCloud Drive > PurePDF 폴더에서 바로 확인할 수 있습니다.",
+          q3: "PDF에 설정한 비밀번호를 잊어버리면 어떻게 되나요?",
+          a3: "기기 내 암호화 방식이므로 잊어버린 비밀번호는 복구할 수 없습니다. 중요한 파일의 암호는 별도로 안전하게 보관해 주세요.",
+          q4: "제출 용량 제한(2MB 이하)에 맞춰 PDF 용량을 줄이려면 어떻게 하나요?",
+          a4: "내보내기 화면에서 초경량 프리셋을 선택하면 내보내기 전 예상 파일 크기를 확인할 수 있습니다.",
+          contactTitle: "문의 및 오류 제보",
+          contactDesc: "문의 시 iOS 버전, 사용 중인 기기 모델과 상황을 간단히 적어 보내 주세요.",
+          contactBtn: "startfrom2026@163.com",
+          footer: "PurePDF · 오프라인 PDF 스캔 및 도구"
+        }
+      };
+
+      const supportedLangs = ["en", "zh-Hans", "ja", "ko"];
+
+      function detectInitialLang() {
+        const params = new URLSearchParams(window.location.search);
+        const paramLang = params.get("lang");
+        if (paramLang && supportedLangs.includes(paramLang)) {
+          return paramLang;
+        }
+        try {
+          const saved = localStorage.getItem("purepdf_web_lang");
+          if (saved && supportedLangs.includes(saved)) {
+            return saved;
+          }
+        } catch (_) {}
+
+        const candidates = Array.isArray(navigator.languages) && navigator.languages.length
+          ? navigator.languages
+          : [navigator.language || "en"];
+
+        for (const raw of candidates) {
+          const lower = String(raw).toLowerCase();
+          if (lower.startsWith("zh")) return "zh-Hans";
+          if (lower.startsWith("ja")) return "ja";
+          if (lower.startsWith("ko")) return "ko";
+          if (lower.startsWith("en")) return "en";
+        }
+        return "en";
+      }
+
+      function applyLang(lang) {
+        const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
+        document.documentElement.lang = lang;
+        document.title = dict.docTitle;
+
+        const map = {
+          "i18n-badge-offline": dict.badgeOffline,
+          "i18n-kicker": dict.kicker,
+          "i18n-hero-title": dict.heroTitle,
+          "i18n-hero-desc": dict.heroDesc,
+          "i18n-pill-1": dict.pill1,
+          "i18n-pill-2": dict.pill2,
+          "i18n-pill-3": dict.pill3,
+          "i18n-pill-4": dict.pill4,
+          "i18n-nav-privacy": dict.navPrivacy,
+          "i18n-nav-support": dict.navSupport,
+          "i18n-privacy-title": dict.privacyTitle,
+          "i18n-updated": dict.updated,
+          "i18n-p1-title": dict.p1Title,
+          "i18n-p1-body": dict.p1Body,
+          "i18n-p2-title": dict.p2Title,
+          "i18n-p2-body": dict.p2Body,
+          "i18n-p3-title": dict.p3Title,
+          "i18n-p3-body": dict.p3Body,
+          "i18n-p4-title": dict.p4Title,
+          "i18n-p4-body": dict.p4Body,
+          "i18n-p5-title": dict.p5Title,
+          "i18n-p5-body": dict.p5Body,
+          "i18n-support-title": dict.supportTitle,
+          "i18n-sla": dict.sla,
+          "i18n-q1": dict.q1,
+          "i18n-a1": dict.a1,
+          "i18n-q2": dict.q2,
+          "i18n-a2": dict.a2,
+          "i18n-q3": dict.q3,
+          "i18n-a3": dict.a3,
+          "i18n-q4": dict.q4,
+          "i18n-a4": dict.a4,
+          "i18n-contact-title": dict.contactTitle,
+          "i18n-contact-desc": dict.contactDesc,
+          "i18n-contact-btn": dict.contactBtn,
+          "i18n-footer": dict.footer
+        };
+
+        Object.keys(map).forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = map[id];
+        });
+
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          const active = btn.getAttribute("data-lang") === lang;
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+
+        try {
+          localStorage.setItem("purepdf_web_lang", lang);
+        } catch (_) {}
+      }
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const chosen = btn.getAttribute("data-lang");
+          if (chosen) applyLang(chosen);
+        });
+      });
+
+      applyLang(detectInitialLang());
+    })();
+  </script>
+</body>
+</html>
